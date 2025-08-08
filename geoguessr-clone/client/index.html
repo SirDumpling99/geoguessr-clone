@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GeoGuessr Clone</title>
+    <!-- Leaflet styles -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
+      integrity="sha512-sA+ePHVzqDk6mWxdNjC9ZhWeUuD4XDMdUXOc6bxwaq87oPRM1hZpAV16vS5FKyZJ5MAAA1yyA2EWP0YseC0T8g=="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Welcome screen: choose create/join room -->
+      <div id="welcome-screen" class="screen">
+        <h1>GeoGuessr Clone</h1>
+        <div class="input-group">
+          <label for="playerName">Your Name:</label>
+          <input type="text" id="playerName" placeholder="Enter your name" />
+        </div>
+        <div class="toggle-container">
+          <button id="createRoomBtn">Create Room</button>
+          <button id="joinRoomBtn">Join Room</button>
+        </div>
+        <div id="create-options" class="options" style="display: none">
+          <div class="input-group">
+            <label for="modeSelect">Mode:</label>
+            <select id="modeSelect">
+              <option value="flag">Flag Guesser</option>
+              <option value="city">City Name Guesser</option>
+              <option value="random">Random Place (coords)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="roundsInput">Rounds:</label>
+            <input type="number" id="roundsInput" min="1" max="10" value="5" />
+          </div>
+          <div class="input-group">
+            <label for="timeLimitInput">Time Limit (s):</label>
+            <input type="number" id="timeLimitInput" min="10" max="120" value="30" />
+          </div>
+          <button id="confirmCreateBtn">Create</button>
+        </div>
+        <div id="join-options" class="options" style="display: none">
+          <div class="input-group">
+            <label for="roomIdInput">Room ID:</label>
+            <input type="text" id="roomIdInput" placeholder="Enter room code" />
+          </div>
+          <button id="confirmJoinBtn">Join</button>
+        </div>
+        <div id="error-message" class="error"></div>
+      </div>
+
+      <!-- Lobby screen: show players and start button -->
+      <div id="lobby-screen" class="screen" style="display: none">
+        <h2>Lobby (<span id="lobbyRoomId"></span>)</h2>
+        <div id="playerList"></div>
+        <div id="lobby-controls"></div>
+      </div>
+
+      <!-- Game screen: map and game UI -->
+      <div id="game-screen" class="screen" style="display: none">
+        <div id="top-bar">
+          <span id="round-info"></span>
+          <span id="timer-info"></span>
+        </div>
+        <div id="game-container">
+          <div id="left-panel">
+            <img id="flag-image" style="display:none" />
+            <div id="city-name" style="display:none"></div>
+          </div>
+          <div id="map" class="map"></div>
+          <div id="scoreboard">
+            <h3>Scores</h3>
+            <ul id="scoreList"></ul>
+          </div>
+        </div>
+        <div id="bottom-bar">
+          <button id="submitGuessBtn" disabled>Submit Guess</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script
+      src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
+      integrity="sha512-5w+ifw8RfLAGy5pqA6eHBKfcSdOJZ7XGZcmoUELgX7fntU7oNUlMDfp4Z6F+DxMs4FSyKFl6/53QMShItLTC0A=="
+      crossorigin=""
+    ></script>
+    <script src="main.js"></script>
+  </body>
+</html>
